@@ -2,26 +2,26 @@
 
 `server {`
 
-`listen       80;`
+    `listen       80;`
 
-`server_name  testnginx.com;`
+    `server_name  testnginx.com;`
 
-`charset koi8-r;`
+    `charset koi8-r;`
 
-`location = /test {`
+    `location = /test {`
 
- `#设置文件使用的默认MIME-type,将会增加一个Content-Type:text/plain的响应头`
- `default_type 'text/plain';    `
+     `#设置文件使用的默认MIME-type,将会增加一个Content-Type:text/plain的响应头`
+     `default_type 'text/plain';    `
 
- `-- content_by_lua_block执行阶段`
+     `-- content_by_lua_block执行阶段`
 
- `content_by_lua_block {    `
+     `content_by_lua_block {    `
 
      `ngx.say('Hello,world!')`
 
- `}`
+     `}`
 
-`}`
+  `}`
 
 `}`
 
@@ -29,6 +29,6 @@
 
 `# curl -I http://testnginx.com/test`
 
-`Hello,world!`
+  `Hello,world!`
 
 ngx.say将数据作为响应体输出，返回给客户端，并在末尾加上一个回车符。 代码中用到了content_by_lua_block这个指令块，它的主要作用是在HTTP的内容处理阶段生成数据，详见第8.6节。
